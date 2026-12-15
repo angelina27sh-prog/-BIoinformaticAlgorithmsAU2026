@@ -20,10 +20,10 @@ def frequent_words_with_mismatches_and_reverse_complements(
 
     for i in range(len(text) - k + 1):
         kmer = text[i : i + k]
-        all_neighbors = neighbors(kmer, d) | neighbors(reverse_complement(kmer), d)
-        for pattern in all_neighbors:
-            if hamming_distance(pattern, pattern) == 0:
-                counts[pattern] += 1
+        for pattern in neighbors(kmer, d):
+            counts[pattern] += 1
+        for pattern in neighbors(reverse_complement(kmer), d):
+            counts[pattern] += 1
 
     if not counts:
         return set()
