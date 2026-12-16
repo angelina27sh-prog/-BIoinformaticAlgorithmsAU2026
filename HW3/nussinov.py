@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import sys
+
 CANONICAL_PAIRS = {
     ("A", "U"),
     ("U", "A"),
@@ -81,3 +83,11 @@ def format_pairs(pairs: list[tuple[int, int]]) -> str:
 
 def nussinov_fold(seq: str) -> str:
     return format_pairs(predict_secondary_structure(seq))
+
+def main() -> None:
+    seq = sys.stdin.read().strip()
+    print(nussinov_fold(seq))
+
+
+if __name__ == "__main__":
+    main()
